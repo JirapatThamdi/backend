@@ -13,10 +13,12 @@ use crate::utils::response::{
 };
 
 // App State
-#[derive(Clone)]
-pub struct AppState {
-    pub todos: Collection<Todo>,
-}
+// #[derive(Clone)]
+// pub struct AppState {
+//     pub todos: Collection<Todo>,
+// }
+
+use crate::endpoints::auth::AppState;
 
 // Resposne wrapper
 // #[derive(serde::Serialize)]

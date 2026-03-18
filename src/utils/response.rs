@@ -3,6 +3,9 @@
 use serde::Serialize;
 use utoipa::ToSchema;
 
+use crate::models::todo::TodoResponse;
+use crate::models::user::{AuthResponse, UserResponse};
+
 // ─────────────────────────────────────────────
 // Generic Runtime Response (no ToSchema)
 // ─────────────────────────────────────────────
@@ -73,5 +76,19 @@ pub struct ErrorResponseBody {
 pub struct MessageResponseBody {
     pub success: bool,
     pub data: Option<()>,
+    pub message: Option<String>,
+}
+
+#[derive(Debug, Serialize, ToSchema)]
+pub struct UserResponseBody {
+    pub success: bool,
+    pub data: Option<UserResponse>,
+    pub message: Option<String>,
+}
+
+#[derive(Debug, Serialize, ToSchema)]
+pub struct AuthResponseBody {
+    pub success: bool,
+    pub data: Option<AuthResponse>,
     pub message: Option<String>,
 }
